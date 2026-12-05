@@ -12,9 +12,8 @@ in one place, around **one learner model**.
 - **Honest data.** Every dataset is openly licensed and listed. Gaps are shown as gaps.
   Mnemonics are labelled as mnemonics, and machine pinyin is labelled as automatic.
 
-> **Live demo:** _not deployed yet._ Pushing to `main` on GitHub deploys automatically
-> through `.github/workflows/pages.yml` (enable Pages → “GitHub Actions” in the repository
-> settings).
+> **Live demo:** https://mhmmdkbrov.github.io/hanzi-atlas/ — deployed automatically from
+> `main` by `.github/workflows/pages.yml`.
 
 ![Dashboard — Porcelain Light](docs/screenshots/dashboard-porcelain.png)
 
@@ -49,7 +48,7 @@ partial or not built yet.
 Requirements: [Node.js](https://nodejs.org) 24 or newer.
 
 ```bash
-git clone <this repository>
+git clone https://github.com/mhmmdkbrov/hanzi-atlas.git
 cd hanzi-atlas
 npm install
 npm run dev
