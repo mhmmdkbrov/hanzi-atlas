@@ -18,3 +18,6 @@ hanzi-atlas-backup-*.json
 .claude/settings.local.json
 .DS_Store
 Thumbs.db
+
+# local editor/agent config
+.claude/
