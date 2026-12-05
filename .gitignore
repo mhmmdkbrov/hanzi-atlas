@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.vite/
+
+# raw downloads (reproducible via npm run data:fetch)
+data/raw/
+
+# local / personal
+.env
+.env.*
+*.local
+hanzi-atlas-backup-*.json
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

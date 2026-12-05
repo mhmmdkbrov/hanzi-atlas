@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+/* ───────────── Semantic design tokens (see DESIGN_SYSTEM.md) ───────────── */
+
+@theme {
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-jade: var(--jade);
+  --color-cinnabar: var(--cinnabar);
+  --color-gold: var(--gold);
+  --color-tone-1: var(--tone-1);
+  --color-tone-2: var(--tone-2);
+  --color-tone-3: var(--tone-3);
+  --color-tone-4: var(--tone-4);
+  --color-tone-5: var(--tone-5);
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+}
+
+:root,
+[data-theme='porcelain'] {
+  color-scheme: light;
+  --bg: #f7f3ea;
+  --surface: #fdfbf6;
+  --surface-2: #f0eadc;
+  --ink: #1b1a17;
+  --ink-2: #4a463e;
+  --ink-3: #6e685c;
+  --line: #ddd5c4;
+  --accent: #a8362a;
+  --accent-ink: #fffaf2;
+  --jade: #3f7a63;
+  --cinnabar: #a8362a;
+  --gold: #8a6a22;
+  --tone-1: #c0392b;
+  --tone-2: #b9770e;
+  --tone-3: #2e7d4f;
+  --tone-4: #2c5aa0;
+  --tone-5: #6e685c;
+  --focus: #2c5aa0;
+  --shadow: 0 1px 2px rgb(27 26 23 / 0.06), 0 8px 24px rgb(27 26 23 / 0.06);
+  --grid-line: #d9b8ae;
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --bg: #141619;
+  --surface: #1c1f23;
+  --surface-2: #24282d;
+  --ink: #ece7dc;
+  --ink-2: #c3bdb1;
+  --ink-3: #9a948a;
+  --line: #33383e;
+  --accent: #7fb39c;
+  --accent-ink: #10201a;
+  --jade: #7fb39c;
+  --cinnabar: #d9695b;
+  --gold: #c9a55a;
+  --tone-1: #ee7a6d;
+  --tone-2: #e2b45a;
+  --tone-3: #7fc29b;
+  --tone-4: #84aee8;
+  --tone-5: #9a948a;
+  --focus: #c9a55a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+  --grid-line: #4a3c36;
+  --paper: none;
+}
+
+[data-theme='ink'] {
+  color-scheme: light;
+  --bg: #ece5d3;
+  --surface: #f5efe1;
+  --surface-2: #e4dcc6;
+  --ink: #191714;
+  --ink-2: #3f3a32;
+  --ink-3: #635c50;
+  --line: #cfc4ab;
+  --accent: #23211d;
+  --accent-ink: #f5efe1;
+  --jade: #3d6b57;
+  --cinnabar: #b23a2b;
+  --gold: #7d5f22;
+  --tone-1: #b23a2b;
+  --tone-2: #9a6a12;
+  --tone-3: #2f6b4c;
+  --tone-4: #2b4f86;
+  --tone-5: #635c50;
+  --focus: #b23a2b;
+  --shadow: 0 1px 2px rgb(25 23 20 / 0.08), 0 8px 24px rgb(25 23 20 / 0.07);
+  --grid-line: #c9a99a;
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ───────────── Base ───────────── */
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: var(--paper);
+  min-height: 100dvh;
+}
+
+html.theme-transition,
+html.theme-transition * {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.hanzi {
+  font-family: var(--font-serif);
+  font-feature-settings: 'locl';
+  line-height: 1.1;
+}
+
+.pinyin {
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline rule used for editorial section dividers */
+.rule {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Seal-style label (Imperial Ink uses it most) */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--cinnabar);
+  color: var(--cinnabar);
+  font-family: var(--font-serif);
+  line-height: 1;
+}
+
+/* Mountain silhouette for Imperial Ink, bottom of the page, purely decorative */
+[data-theme='ink'] .ink-mountains {
+  display: block;
+}
+.ink-mountains {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
