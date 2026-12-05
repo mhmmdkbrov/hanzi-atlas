@@ -74,7 +74,7 @@ export const GROUPS: ModuleGroup[] = [
     label: 'Vocabulary',
     modules: [
       { id: 'vocabulary', path: '/vocabulary', label: 'Vocabulary Explorer', zh: '词汇', icon: Search, status: 'ready', blurb: 'Search by hanzi, pinyin, English, radical or strokes.' },
-      { id: 'flashcards', path: '/flashcards', label: 'Smart Flashcards', zh: '闪卡', icon: Layers, status: 'ready', blurb: 'Practise specific card types and custom decks.' },
+      { id: 'flashcards', path: '/flashcards', label: 'Smart Flashcards', zh: '闪卡', icon: Layers, status: 'partial', blurb: 'Practise specific card types and custom decks.' },
       { id: 'my-dictionary', path: '/my-dictionary', label: 'Personal Dictionary', zh: '我的词典', icon: LibraryBig, status: 'ready', blurb: 'Your bookmarks, notes and saved sentences.' },
     ],
   },
@@ -85,7 +85,7 @@ export const GROUPS: ModuleGroup[] = [
       { id: 'pinyin', path: '/pinyin', label: 'Pinyin Trainer', zh: '拼音', icon: SpellCheck, status: 'ready', blurb: 'Interactive chart and spelling drills.' },
       { id: 'tones', path: '/tones', label: 'Tone Trainer', zh: '声调', icon: Music, status: 'ready', blurb: 'Tone contours, pairs, sandhi and identification drills.' },
       { id: 'listening', path: '/listening', label: 'Listening Lab', zh: '听力', icon: Ear, status: 'ready', blurb: 'Dictation and comprehension with sentence audio.' },
-      { id: 'speaking', path: '/speaking', label: 'Speaking Lab', zh: '口语', icon: Mic, status: 'ready', blurb: 'Shadowing, recording and playback.' },
+      { id: 'speaking', path: '/speaking', label: 'Speaking Lab', zh: '口语', icon: Mic, status: 'partial', blurb: 'Shadowing, recording and playback.' },
     ],
   },
   {

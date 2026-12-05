@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useNavigate } from 'react-router'
 import { useCurricula, useDictionary } from '@/data/hooks'
-import { db } from '@/db/db'
 import { useSettings } from '@/db/settings'
 import { allCardsWithR } from '@/db/progress'
 import { hasHan, stripTones } from '@/domain/pinyin'
@@ -38,7 +37,6 @@ export default function CharacterIndex() {
       // weakest skill determines the colour
       if (!prev || BAND_RANK[c.band] < BAND_RANK[prev]) m.set(key, c.band)
     }
-    void db
     return m
   }, [skill])
 

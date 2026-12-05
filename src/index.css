@@ -3,8 +3,8 @@
 /* ───────────── Semantic design tokens (see DESIGN_SYSTEM.md) ───────────── */
 
 @theme {
-  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
-  --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif;
+  --font-sans: 'Noto Sans SC Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC Variable', 'Noto Serif SC', 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -44,7 +44,7 @@
   --cinnabar: #a8362a;
   --gold: #8a6a22;
   --tone-1: #c0392b;
-  --tone-2: #b9770e;
+  --tone-2: #8c5a08;
   --tone-3: #2e7d4f;
   --tone-4: #2c5aa0;
   --tone-5: #6e685c;
@@ -94,7 +94,7 @@
   --cinnabar: #b23a2b;
   --gold: #7d5f22;
   --tone-1: #b23a2b;
-  --tone-2: #9a6a12;
+  --tone-2: #7a520e;
   --tone-3: #2f6b4c;
   --tone-4: #2b4f86;
   --tone-5: #635c50;

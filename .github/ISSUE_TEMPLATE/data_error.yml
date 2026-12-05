@@ -1,0 +1,24 @@
+name: Data error
+description: Wrong definition, pinyin, HSK level, stroke order, or sentence
+labels: [data]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Character / word / sentence
+      placeholder: e.g. 行 (háng)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what is correct?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Authoritative source for the correction
+      description: Official HSK list, dictionary entry, or other verifiable reference.
+    validations:
+      required: true

@@ -1,0 +1,24 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Steps to reproduce, what you expected, and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page / module
+      placeholder: e.g. Writing Studio, #/characters/休
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: e.g. Firefox 140 on Windows 11
+  - type: markdown
+    attributes:
+      value: Please do not attach your backup file — it contains your personal learning history.

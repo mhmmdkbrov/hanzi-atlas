@@ -14,12 +14,13 @@ junk.
 
 | Role | Font | Notes |
 |---|---|---|
-| Learning hanzi (display) | Noto Serif SC 500/700 | Large character displays, headings in Chinese |
-| UI + body (Chinese & Latin) | Noto Sans SC 400/500/700 | All UI text, definitions, sentences |
+| Learning hanzi (display) | Noto Serif SC (variable) | Large character displays, headings in Chinese |
+| UI + body (Chinese & Latin) | Noto Sans SC (variable) | All UI text, definitions, sentences |
 | Pinyin | Noto Sans SC, tabular, slightly letter-spaced | Tone marks must render correctly (ǚ ǜ) |
 
-Fonts are self-hosted through `@fontsource` (SIL OFL 1.1). These packages split fonts
-by unicode range, so the browser only downloads the slices for glyphs it actually shows.
+Fonts are self-hosted through `@fontsource-variable` (SIL OFL 1.1). Variable fonts: one
+set of unicode-range slices serves every weight, and the browser only downloads the
+slices for glyphs it actually shows (measured: 88 KB gzip of CSS declarations).
 Fallback stack: `"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif`.
 
 Scale (rem): 0.75 · 0.875 · 1 · 1.125 · 1.375 · 1.75 · 2.25 · 3 · 4.5 · 7 (hanzi hero).
@@ -58,13 +59,13 @@ Imperial Ink adds a faint SVG mountain silhouette at the page bottom, a bamboo h
 motif in the sidebar, and seal-style badges. Porcelain adds a subtle paper-grain
 texture (an inline SVG noise filter, ~1 KB). Midnight has no texture.
 
-All text/background pairs target WCAG AA (4.5:1 for body, 3:1 for large text); checked
-in `src/design/contrast.test.ts`.
+All text/background pairs target WCAG AA (4.5:1 for body, 3:1 for large text). Checked
+with axe-core in the Playwright suite (all three themes) and by computing token
+contrast during development; the tone-2 colour was darkened after axe flagged it.
 
 ## Tone colours
 
-T1 red-ish, T2 orange/gold, T3 green/jade, T4 blue, T5 (neutral) grey, which follows the
-widespread Pleco-like convention. Tone colour is never the only signal: a tone number
+T1 red, T2 amber, T3 green, T4 blue, T5 (neutral) grey. Tone colour is never the only signal: a tone number
 or contour glyph is always available.
 
 ## Motion

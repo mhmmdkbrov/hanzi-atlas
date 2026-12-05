@@ -78,7 +78,7 @@ export function SentenceView({
       </div>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-3 text-sm">
         {en ? <span className="text-ink-2">{s.en}</span> : <span className="text-ink-3 italic">translation hidden</span>}
-        <span className="flex gap-2 text-[11px] text-ink-3 opacity-80 group-hover:opacity-100">
+        <span className="flex gap-2 text-[11px] text-ink-3">
           <button type="button" className="hover:text-ink" onClick={() => setLocalPy(!py)}>
             {py ? 'hide' : 'show'} pinyin
           </button>

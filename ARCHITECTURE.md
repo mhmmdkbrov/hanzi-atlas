@@ -5,12 +5,12 @@
 ```
  scripts/ (Node, dev-time only)          public/data/ (static, generated, committed)
  ─────────────────────────────           ───────────────────────────────────────────
- data/raw/*  ──import──►  validate ──►   curricula/index.json        (metadata + status)
-                                         curricula/<id>/level-<n>.json (word ids per level)
-                                         words.json                   (canonical vocabulary)
-                                         chars.json                   (character metadata)
-                                         strokes/<char>.json          (Hanzi Writer data)
-                                         sentences/<shard>.json       (example sentences)
+ data/raw/*  ──import──►  validate ──►   curricula.json               (metadata, status, per-level counts)
+                                         words.json                   (canonical vocabulary; each record
+                                                                       carries its level in every curriculum)
+                                         chars.json                   (character metadata + levels)
+                                         strokes/<char>.json          (Hanzi Writer data, one per char)
+                                         sentences.json               (graded Tatoeba sentences, compact)
                                          report.json                  (validation report)
 
  src/ (Vite + React SPA, hash routing, deployable to GitHub Pages)
@@ -31,8 +31,11 @@
 - Educational datasets are **read-only static assets**; learner data lives only in
   IndexedDB. The two never mix (backups contain learner data only).
 - Every feature module is route-level code-split (`React.lazy`).
-- Large datasets are fetched on demand and never on app start except
-  `curricula/index.json` (a few KB).
+- Large datasets are fetched on demand, never on app start except the small
+  `curricula.json` and, on the dashboard, `words.json` + `chars.json`.
+- The build script runs on Node 24 directly (`node scripts/build-data.ts`, built-in
+  type stripping) and reuses `src/domain/pinyin.ts`, so the app and the pipeline share
+  one pinyin implementation.
 
 ## Learner model
 

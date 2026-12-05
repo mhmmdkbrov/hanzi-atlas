@@ -171,7 +171,7 @@ export function Segmented<T extends string | number>({
   label: string
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-xs border border-line bg-surface p-0.5">
+    <div role="radiogroup" aria-label={label} className="inline-flex max-w-full flex-wrap rounded-xs border border-line bg-surface p-0.5">
       {options.map((o) => (
         <button
           key={String(o.value)}

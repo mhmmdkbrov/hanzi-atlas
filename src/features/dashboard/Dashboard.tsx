@@ -324,8 +324,6 @@ export default function Dashboard() {
 }
 
 function DailyChallenge({ weakChar }: { weakChar?: string | undefined }) {
-  const settings = useSettings()
-  void settings
   return (
     <section aria-labelledby="ch-h" className="mt-10">
       <SectionTitle>

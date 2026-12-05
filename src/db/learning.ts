@@ -116,7 +116,8 @@ export async function gradeSkill(input: GradeInput): Promise<CardRow> {
     const day = (await db.days.get(date)) ?? { date, reviews: 0, newItems: 0, ms: 0 }
     day.reviews += 1
     day.ms += Math.min(input.ms ?? 0, 5 * 60_000)
-    if (wasNew && !(await hadOtherCards(input.itemId, id))) day.newItems += 1
+    // the daily new-item goal counts words only (characters are introduced inside words)
+    if (wasNew && kind === 'word' && !(await hadOtherCards(input.itemId, id))) day.newItems += 1
     await db.days.put(day)
     return row
   })

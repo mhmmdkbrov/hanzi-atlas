@@ -5,6 +5,7 @@ import { useCurricula, useDictionary } from '@/data/hooks'
 import type { CurriculumId, WordRecord } from '@/data/types'
 import { useSettings } from '@/db/settings'
 import { searchWords, type MatchKind } from '@/domain/search'
+import { hasHan } from '@/domain/pinyin'
 import { Hanzi, HskBadges, Pinyin } from '@/design/chinese'
 import { EmptyState, PageHeader, Segmented, Tag } from '@/design/ui'
 
@@ -98,7 +99,18 @@ export default function VocabularyExplorer() {
         </div>
       </div>
 
-      {results.length === 0 ? (
+      {results.length === 0 && hasHan(dq) && [...dq].some((c) => dict.chars.has(c)) ? (
+        <EmptyState title={`“${dq.trim()}” is not an entry in the HSK word lists`}>
+          <p>It may be a phrase or a word outside the supported lists. Its characters:</p>
+          <p className="mt-3 flex flex-wrap justify-center gap-2">
+            {[...new Set(dq)].filter((c) => dict.chars.has(c)).map((c) => (
+              <Link key={c} to={`/characters/${encodeURIComponent(c)}`} className="rounded-xs border border-line bg-surface px-3 py-1 hover:border-ink">
+                <span className="hanzi text-2xl text-ink">{c}</span> <span className="text-xs text-ink-3">{dict.chars.get(c)?.d?.split(/[;,]/)[0]}</span>
+              </Link>
+            ))}
+          </p>
+        </EmptyState>
+      ) : results.length === 0 ? (
         <EmptyState title="No matches">
           Try fewer letters, leave out tones, or search English. Only words from the supported HSK lists are included; the full CC-CEDICT dictionary is an optional build step (see DATA_SOURCES.md).
         </EmptyState>
